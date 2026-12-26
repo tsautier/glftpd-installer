@@ -1,5 +1,5 @@
 #!/bin/bash
-VER=1.03
+VER=1.04
 #--[ Info ]-----------------------------------------------------
 #
 # TMDB by Teqno
@@ -33,6 +33,18 @@ convert_genre() {
     genre=$(echo "$genre" | tr '_' ' ')
     genre=$(echo "$genre" | sed 's/Science Fiction/Sci-Fi/g')
     echo "$genre"
+}
+
+# Normalize a value for use in a filename: "N/A"/empty/"null" -> "NA",
+# spaces -> underscores, slashes -> hyphens.
+sanitize() {
+    local v="$1"
+    if [[ "$v" == "N/A" || -z "$v" || "$v" == "null" ]]; then
+        printf -v "$2" 'NA'
+    else
+        v="${v// /_}"
+        printf -v "$2" '%s' "${v//\//-}"
+    fi
 }
 
 RLS_NAME=$(remove_quotes "$1")
@@ -100,17 +112,14 @@ else
     output_file="$GLROOT$RLS_NAME/.imdb"
     echo "$TMD_INFO" > "$output_file"
 
-    # Format genres for filename (replace spaces with underscores and slashes with hyphens)
-    # When genre is missing the default is "N/A" -> we want "NA" in the tag (not "N-A")
-    if [[ "$MOVIE_GENRES" == "N/A" || -z "$MOVIE_GENRES" || "$MOVIE_GENRES" == "null" ]]; then
-        FILENAME_GENRES="NA"
-    else
-        FILENAME_GENRES=$(echo "$MOVIE_GENRES" | sed -e 's/ /_/g' -e 's|/|-|g')
-    fi
-    
+    # Sanitize values for safe use in the tag filename
+    sanitize "$MOVIE_GENRES" FILENAME_GENRES
+    sanitize "$MOVIE_RATING" FILENAME_RATING
+    sanitize "$MOVIE_YEAR"   FILENAME_YEAR
+
     # Create tag file with movie info
-    tmdbmarker_file="$GLROOT$RLS_NAME/[TMDB]=-_Score_${MOVIE_RATING}_-_${FILENAME_GENRES}_-_(${MOVIE_YEAR})_-=[TMDB]"
-    
+    tmdbmarker_file="$GLROOT$RLS_NAME/[TMDB]=-_Score_${FILENAME_RATING}_-_${FILENAME_GENRES}_-_(${FILENAME_YEAR})_-=[TMDB]"
+
     touch "$tmdbmarker_file"
 
     if [[ -f "$output_file" ]]

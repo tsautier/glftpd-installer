@@ -10,6 +10,7 @@
 
 - tmdb.sh and tmdb-symlink-maker.sh have been fixed in regards to handling of non-existing genre, created N-A tags and N & A genre folders before instead of NA
 - update_gl.sh failed to show changelog
+- tmdb.sh, tmdb-nuker.sh, tmdb-rescan.sh and tmdb.tcl had issues related to grabbing of languages, connecting to api, handling of N/A in genres, ranks and languages
 
 ## 12.2 - 2026-11-21
 

@@ -1,5 +1,5 @@
 #!/bin/bash
-VER=1.0
+VER=1.01
 #--[ Info ]-----------------------------------------------------
 #
 # TMDB Nuker by Teqno
@@ -457,7 +457,7 @@ then
             if ! echo "$MOVIE_LANGUAGE" | grep -Eiq "$allowed"
             then
 
-                [[ "$MOVIE_LANGUAGE" == "null" ]] || [[ "$MOVIE_LANGUAGE" == "N/A" ]] && exit 0
+                [[ "$MOVIE_LANGUAGE" == "null" ]] || [[ "$MOVIE_LANGUAGE" == "N/A" ]] && continue
 
                 if [[ "$NUKE_ADAPTIVE" == "1" ]]
                 then
@@ -561,7 +561,7 @@ then
             if echo "$MOVIE_STATUS" | grep -Eiq "$denied"
             then
 
-                [[ "$MOVIE_STATUS" == "null" ]] || [[ "$MOVIE_STATUS" == "N/A" ]] && exit 0
+                [[ "$MOVIE_STATUS" == "null" ]] || [[ "$MOVIE_STATUS" == "N/A" ]] && continue
 
                 if [[ "$NUKE_ADAPTIVE" == "1" ]]
                 then

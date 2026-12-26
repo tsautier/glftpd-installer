@@ -49,8 +49,8 @@ namespace eval ::ngBot::plugin::TMDB {
 	## set tmdb(sections) { "/site/X264/" "/site/X265-2160/" }
 	set tmdb(sections) {}
 	##
-	## Timeout in milliseconds. (default: 3000)
-	set tmdb(timeout)  3000
+	## Timeout in milliseconds. (default: 6000)
+	set tmdb(timeout)  6000
 	##
 	## Announce when no data was found. (default: false)
 	set tmdb(announce-empty) false
